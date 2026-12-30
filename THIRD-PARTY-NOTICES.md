@@ -1,0 +1,10 @@
+# Third-party notices
+
+Sum Thing includes these open-source components. Each keeps its own
+license.
+
+| Component | License |
+|---|---|
+| Electron (Mac app) | MIT; bundled Chromium and Node.js notices ship inside the app |
+| React and React DOM | MIT |
+| Workbox (web app) | MIT |
