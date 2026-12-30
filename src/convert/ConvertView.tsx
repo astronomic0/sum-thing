@@ -5,7 +5,9 @@ import { sounds } from '../lib/sound';
 import { usePersisted } from '../lib/usePersisted';
 import { categoryOf, currentPair, isFavorite, parseConverter, pickUnit, remember, setPair, toggleFavorite, type Pair } from './model';
 import { amountOf, parseQuery } from './query';
-import { CATEGORIES, convert, unit, unitsIn } from './units';
+import { isStale, pairDate } from './rates';
+import { CATEGORIES, convert, priced, roundMoney, unit, unitsIn } from './units';
+import { useRates } from './useRates';
 
 export function ConvertView() {
   const [state, setState] = usePersisted('convert', parseConverter);
@@ -15,10 +17,26 @@ export function ConvertView() {
   const box = useRef<HTMLInputElement>(null);
 
   const pair = currentPair(state);
-  const typedUnit = unit(pair[state.side])!;
+  const money = state.category === 'Currency';
+  const { rates, loading, failed, refresh } = useRates(money);
+  const rated = (id: string) => priced(unit(id)!, rates?.rates[id]?.value);
   const otherSide = state.side === 'from' ? 'to' : 'from';
   const amount = amountOf(state.amount);
-  const result = amount === null ? null : convert(amount, typedUnit, unit(pair[otherSide])!);
+  const raw = amount === null ? Number.NaN : convert(amount, rated(pair[state.side]), rated(pair[otherSide]));
+  // No result until there is a number and, for money, a rate.
+  const result = !Number.isFinite(raw) ? null : money ? roundMoney(raw, pair[otherSide]) : raw;
+  const date = money && rates ? pairDate(rates, pair.from, pair.to) : null;
+  const old = money && rates !== null && date !== null && (failed || isStale(rates, date, Date.now()));
+  const day = date && new Date(`${date}T00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const rateNote = !money
+    ? ''
+    : day
+      ? `${failed ? 'Offline. Old rates' : old ? 'Out of date. Rates' : 'Rates'} from ${day}`
+      : loading
+        ? 'Getting rates…'
+        : rates
+          ? 'No rate for this currency'
+          : 'No rates yet. Connect to the internet and try again.';
 
   // Typing anywhere goes to the box for requests.
   useEffect(() => {
@@ -53,7 +71,8 @@ export function ConvertView() {
   const field = (side: 'from' | 'to') => {
     const typing = state.side === side;
     const text = typing ? state.amount : result === null ? '' : shown(result);
-    const units = unitsIn(state.category);
+    // Only currencies the service has a rate for, plus the one already picked.
+    const units = unitsIn(state.category).filter((u) => !money || !rates || rates.rates[u.id] || u.id === pair[side]);
     return (
       <div className="measure">
         <input
@@ -132,6 +151,16 @@ export function ConvertView() {
         </button>
         {field('to')}
       </div>
+      {money && (
+        <p className={old || !date ? 'rates old' : 'rates'} role="status">
+          {old && '⚠ '}
+          {rateNote}
+          {' · '}
+          <button className="text" disabled={loading} onClick={() => { void refresh(); sounds.tap(); }}>
+            {loading ? 'Refreshing…' : 'Refresh'}
+          </button>
+        </p>
+      )}
       <div className="chips">
         <button className="chip" aria-pressed={isFavorite(state)} onClick={() => tap(toggleFavorite)}>
           {isFavorite(state) ? '★ Favorite' : '☆ Favorite'}

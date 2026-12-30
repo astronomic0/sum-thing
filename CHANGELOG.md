@@ -21,6 +21,12 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.4.0 — 2026-12-30
+
+### Added
+
+- **Currency.** Convert between world currencies with daily reference rates. The date of the rates is shown, they keep working offline, and old ones are clearly marked.
+
 ## 1.3.0 — 2026-12-30
 
 ### Added

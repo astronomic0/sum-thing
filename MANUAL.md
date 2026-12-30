@@ -31,6 +31,10 @@ Or just start typing a request, such as `5 mi to km`, `72 f in c` or `2 GB = MiB
 
 **Favorite** keeps the current pair; your last six pairs are under **Recent**. **Copy result** copies the answer.
 
+## Currency
+
+Choose **Currency**, or type something like `20 usd to eur`. Rates are daily reference values, not live prices, so a bank or card will differ. Their date is shown under the boxes. Without a connection the last rates are used and marked with ⚠. **Refresh** asks for new ones.
+
 ## Look and sound
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.

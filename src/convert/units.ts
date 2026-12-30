@@ -1,6 +1,6 @@
 // Every unit, and the maths between them.
 
-export const CATEGORIES = ['Length', 'Weight', 'Temperature', 'Volume', 'Area', 'Speed', 'Time', 'Data'] as const;
+export const CATEGORIES = ['Length', 'Weight', 'Temperature', 'Volume', 'Area', 'Speed', 'Time', 'Data', 'Currency'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export interface Unit {
@@ -33,7 +33,7 @@ const FOOT = 0.3048;
 const MILE = 1609.344;
 const GALLON = 3.785411784;
 
-export const UNITS: Unit[] = [
+const MEASURES: Unit[] = [
   length('mm', 'millimetres', 0.001, 'millimeter,millimeters,millimetre'),
   length('cm', 'centimetres', 0.01, 'centimeter,centimeters,centimetre'),
   length('m', 'metres', 1, 'meter,meters,metre'),
@@ -109,6 +109,30 @@ export const UNITS: Unit[] = [
   data('Mbit', 'megabits', 125e3, 'megabit,Mb'),
   data('Gbit', 'gigabits', 125e6, 'gigabit,Gb'),
 ];
+
+// What people call the common ones. "Pounds" stays a weight.
+const MONEY: Record<string, string> = {
+  USD: '$,dollar,dollars,US dollar,US dollars',
+  EUR: '€,euro,euros',
+  GBP: '£,pound sterling,sterling',
+  JPY: '¥,yen',
+  INR: '₹,rupee,rupees',
+};
+
+const names = new Intl.DisplayNames(['en'], { type: 'currency' });
+// The size of a currency depends on the day's rates, so it is filled in later (see `priced`).
+const CURRENCIES = Intl.supportedValuesOf('currency').map((code) => make('Currency')(code, names.of(code) ?? code, Number.NaN, MONEY[code] ?? ''));
+
+export const UNITS: Unit[] = [...MEASURES, ...CURRENCIES];
+
+/** A currency with its size set from its units to the dollar; other units as they are. */
+export const priced = (u: Unit, perDollar: number | undefined): Unit => (u.category === 'Currency' ? { ...u, size: 1 / (perDollar ?? Number.NaN) } : u);
+
+/** Money to the currency's own decimal places; small amounts keep enough digits to mean something. */
+export function roundMoney(value: number, code: string): number {
+  const places = new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+  return Math.abs(value) < 1 ? Number(value.toPrecision(4)) : Number(value.toFixed(places));
+}
 
 export const unit = (id: string) => UNITS.find((u) => u.id === id);
 export const unitsIn = (category: Category) => UNITS.filter((u) => u.category === category);

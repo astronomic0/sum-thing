@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.4.0 — 2026-12-30
+
+- Rates come from Frankfurter's v2 API (`src/convert/rates.ts`), always as every rate against the dollar, so the request does not reveal what is being converted. It is only made while Currency is on screen, at most every six hours, or when you press Refresh.
+- The answer is checked and kept on the device. A pair shows the older of its two rate dates. It is marked as old when the last fetch failed, is over a day old, or the rate is over five days old.
+- Only ISO currencies the system knows are listed; the service's crypto entries are left out.
+- The content security policy now allows `api.frankfurter.dev` and no longer allows WebSockets to any host.
+
 ## 1.3.0 — 2026-12-30
 
 - Each unit is a size in its category's base unit, plus an offset for temperatures (`src/convert/units.ts`). Results are rounded to 12 significant digits.

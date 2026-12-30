@@ -25,6 +25,7 @@ const START: Record<Category, Pair> = {
   Speed: { from: 'mph', to: 'km/h' },
   Time: { from: 'h', to: 'min' },
   Data: { from: 'GB', to: 'MB' },
+  Currency: { from: 'USD', to: 'EUR' },
 };
 
 const same = (a: Pair, b: Pair) => a.from === b.from && a.to === b.to;
