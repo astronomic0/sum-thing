@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { copyText } from '../lib/copy';
 import { Digits } from '../ui/Digits';
 import { shown, plain } from './format';
 import { Keypad, type Key } from './Keypad';
@@ -32,7 +33,7 @@ export function CalculateView({ calc }: { calc: Calc }) {
         latest.current.equals();
       } else if (e.key === 'Escape') latest.current.clear();
       // Focusing during keydown sends the character on to the box.
-      else if (e.key === 'Backspace' || /^[0-9a-z.,+\-*/^%()]$/i.test(e.key)) box.focus();
+      else if (e.key === 'Backspace' || /^[0-9a-z.,+\-*/^%()!]$/i.test(e.key)) box.focus();
     };
     // ⌘C with nothing selected copies the result.
     const copy = (e: ClipboardEvent) => {
@@ -68,6 +69,15 @@ export function CalculateView({ calc }: { calc: Calc }) {
   });
   const tool = (face: string, label: string, press: () => void): Key => ({ face, label, press, kind: 'tool' });
 
+  const fn = (name: string, face: string, label: string): Key => put(`${name}(`, face, label, 'tool');
+  const scientific: Key[] = [
+    fn('sin', 'sin', 'Sine'), fn('cos', 'cos', 'Cosine'), fn('tan', 'tan', 'Tangent'),
+    fn('ln', 'ln', 'Natural log'), fn('log', 'log', 'Log base 10'), put('!', 'n!', 'Factorial', 'tool'),
+    fn('asin', 'sin⁻¹', 'Inverse sine'), fn('acos', 'cos⁻¹', 'Inverse cosine'), fn('atan', 'tan⁻¹', 'Inverse tangent'),
+    put('π', 'π', 'Pi', 'tool'), put('e', 'e', 'Euler’s number', 'tool'),
+    tool(calc.degrees ? 'DEG' : 'RAD', calc.degrees ? 'Degrees. Switch to radians' : 'Radians. Switch to degrees', calc.toggleDegrees),
+  ];
+
   const keys: Key[] = [
     tool('MC', 'Clear memory', calc.memoryClear),
     { ...put(plain(calc.memory).replace('-', '−'), 'MR', 'Recall memory'), kind: 'tool' },
@@ -92,6 +102,7 @@ export function CalculateView({ calc }: { calc: Calc }) {
     <div className="calc">
       <div className="display">
         <p className="status">
+          {(calc.scientific || /sin|cos|tan/.test(calc.line.text)) && <span>{calc.degrees ? 'DEG' : 'RAD'}</span>}
           {calc.memory !== 0 && <span>M {shown(calc.memory)}</span>}
           {!calc.line.text && calc.last && <span className="last">{calc.last} =</span>}
         </p>
@@ -109,8 +120,7 @@ export function CalculateView({ calc }: { calc: Calc }) {
           onChange={(e) => calc.typed(e.target.value, e.target.selectionStart ?? e.target.value.length)}
         />
         <button className="result" style={{ '--length': Math.max(result.length, 5) } as React.CSSProperties} title="Copy result" aria-label={`Copy result ${result}`} onMouseDown={(e) => e.preventDefault()} onClick={() => {
-          input.current!.setSelectionRange(calc.line.caret, calc.line.caret);
-          document.execCommand('copy');
+          copyText(plain(calc.value));
         }}>
           <span aria-hidden="true">
             <Digits text={result} />
@@ -119,7 +129,10 @@ export function CalculateView({ calc }: { calc: Calc }) {
         <output className="sr" aria-live="polite">{calc.error || result}</output>
         <p className="error" aria-hidden="true">{calc.error}</p>
       </div>
-      <Keypad keys={keys} />
+      <div className={calc.scientific ? 'pads with-science' : 'pads'}>
+        {calc.scientific && <Keypad keys={scientific} name="Scientific keys" className="science" />}
+        <Keypad keys={keys} />
+      </div>
     </div>
   );
 }

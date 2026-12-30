@@ -85,3 +85,25 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
   .digit-out { display: none; }
   .key { transition: none; }
 }
+
+/* Scientific keys sit beside the keypad when there is room, above it when not. */
+.pads { flex: none; display: flex; flex-direction: column; align-items: center; gap: clamp(5px, 1vh, 9px); width: 100%; }
+.pads .keypad.science { grid-template-columns: repeat(6, 1fr); padding-bottom: 0; }
+.pads.with-science .keypad { grid-auto-rows: clamp(28px, 5.6vh, 62px); }
+@media (min-width: 760px) {
+  .pads { flex-direction: row; justify-content: center; align-items: flex-start; gap: 18px; }
+  .pads .keypad.science { grid-template-columns: repeat(3, 1fr); width: 240px; padding-bottom: 6px; }
+  .pads.with-science .keypad { grid-auto-rows: clamp(34px, 7.2vh, 62px); }
+}
+
+/* History */
+.history { list-style: none; display: flex; flex-direction: column; }
+.history li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.entry { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 6px; border-radius: 12px; text-align: left; overflow-wrap: anywhere; }
+.entry:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.entry span { font-size: 13px; opacity: 0.6; }
+.entry strong { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.text { white-space: nowrap; }
+.name { font: inherit; color: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); border: 0; border-radius: 999px; padding: 10px 18px; user-select: text; outline: none; }
+.name:focus-visible { outline: 2px solid var(--accent); }
+@media (max-width: 440px) { footer { padding: 10px 12px; } footer .text { padding: 6px 7px; } nav { gap: 0; } }

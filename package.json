@@ -1,7 +1,7 @@
 {
   "name": "sum-thing",
   "productName": "Sum Thing",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A minimal, tactile calculator.",
   "author": "astronomic0",
   "private": true,

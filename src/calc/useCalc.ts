@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { usePersisted } from '../lib/usePersisted';
 import * as edit from './edit';
+import { addEntry, parseHistory, withAns, type Entry } from './history';
 import { evaluate, preview, round } from './math';
 import { parseSaved } from './model';
 
 /** The calculator's state, held above the screens so switching tabs keeps it. */
 export function useCalc() {
   const [saved, setSaved] = usePersisted('calc', parseSaved);
+  const [history, setHistory] = usePersisted('history', parseHistory);
   const [editor, setEditor] = useState(edit.EMPTY);
   const [afterEquals, setAfterEquals] = useState(false);
   /** The number on screen, kept while an expression is half typed. */
@@ -29,6 +31,7 @@ export function useCalc() {
     const result = evaluate(text, saved);
     if (!result.ok) return setError(result.error);
     setSaved({ ...saved, ans: result.value, last: text });
+    setHistory((h) => addEntry(h, { text: withAns(text, saved.ans), value: result.value, degrees: saved.degrees, at: Date.now() }));
     setEditor((e) => ({ line: edit.EMPTY.line, past: [...e.past, e.line], future: [] }));
     setHeld(result.value);
     setAfterEquals(true);
@@ -37,6 +40,17 @@ export function useCalc() {
 
   return {
     line: editor.line,
+    degrees: saved.degrees,
+    scientific: saved.scientific,
+    toggleDegrees: () => setSaved((s) => ({ ...s, degrees: !s.degrees })),
+    toggleScientific: () => setSaved((s) => ({ ...s, scientific: !s.scientific })),
+    history,
+    clearHistory: () => setHistory([]),
+    /** Puts an old sum back on the line, in the angle unit it was worked out in. */
+    reuse: (entry: Entry) => {
+      setSaved((s) => ({ ...s, degrees: entry.degrees }));
+      change((e) => edit.typed(e, entry.text, entry.text.length, false));
+    },
     value,
     memory: saved.memory,
     last: saved.last,

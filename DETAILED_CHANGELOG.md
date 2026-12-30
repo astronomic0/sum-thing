@@ -2,6 +2,14 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.2.0 — 2026-12-29
+
+- A function or √ followed by a bracket takes only the bracket, so sin(30)^2 is 0.25. Without one it takes the next value, including its power.
+- Trig results within 1e-15 of zero are zero (sin 180°), and tan at a right angle is "Not defined". Degrees are reduced modulo 360 first.
+- `e` is now the constant, so huge and tiny results are written with a capital `E` (1.5E20).
+- History (`src/calc/history.ts`) keeps the last 500 sums with their angle unit. `ans` is replaced by its value when saved, so reusing an entry gives the same result.
+- Copying goes through the page's copy event, because the Mac app refuses every permission request, including the clipboard one.
+
 ## 1.1.0 — 2026-12-29
 
 - `src/calc/math.ts` is a tokenizer and recursive-descent parser. Order, lowest first: + −; × ÷ and side-by-side values such as 2(3); a leading minus; ^ (right to left) and ˣ√; √; %. So −2^2 is −4 and 2^−1 is 0.5. Unclosed brackets are closed at the end. Nesting is capped at 100 and input at 500 characters.

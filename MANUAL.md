@@ -15,6 +15,14 @@ Type a sum and the answer updates as you go. **Enter** or **=** keeps it: the li
 - **Editing:** **⌘Z** undoes and **⌘⇧Z** redoes (**Ctrl** on Windows). **Esc** clears.
 - **Copy:** click the answer, or press **⌘C** with nothing selected.
 
+## Scientific
+
+**Scientific** at the bottom shows more keys. You can also just type `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `ln`, `log`, `pi`, `e` and `!`. **DEG/RAD** switches between degrees and radians.
+
+## History
+
+Press **⌘K** (**Ctrl K**) or click **History**. Type to search sums and answers. Click a sum to put it back on the line (**Enter** takes the first match), or **Copy** its answer. **Clear history** asks you to click twice.
+
 ## Look and sound
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.

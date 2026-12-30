@@ -7,9 +7,9 @@ export interface Key {
   kind?: 'op' | 'tool' | 'equals';
 }
 
-export function Keypad({ keys }: { keys: Key[] }) {
+export function Keypad({ keys, name = 'Keypad', className = '' }: { keys: Key[]; name?: string; className?: string }) {
   return (
-    <div className="keypad" role="group" aria-label="Keypad">
+    <div className={`keypad ${className}`} role="group" aria-label={name}>
       {keys.map((key) => (
         <button
           key={key.label}

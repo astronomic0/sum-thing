@@ -21,6 +21,17 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.2.0 — 2026-12-29
+
+### Added
+
+- **Scientific keys.** Sine, cosine and tangent with their inverses in degrees or radians, logs, factorial, π and e.
+- **History.** Every sum you finish is kept. Search it, click one to use it again, or copy its answer.
+
+### Fixed
+
+- A power after a root now applies to the root: √(4)^2 squares the square root.
+
 ## 1.1.0 — 2026-12-29
 
 ### Added

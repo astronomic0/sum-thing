@@ -4,7 +4,7 @@ import { plain, shown } from '../src/calc/format';
 import { parseSaved } from '../src/calc/model';
 
 const value = (text: string, ans = 0) => {
-  const r = evaluate(text, { ans });
+  const r = evaluate(text, { ans, degrees: true });
   return r.ok ? r.value : r.error;
 };
 
@@ -38,10 +38,30 @@ describe('evaluate', () => {
   });
 });
 
+describe('scientific', () => {
+  it.each([
+    ['sin30', 0.5], ['sin(30)^2', 0.25], ['cos(90)', 0], ['sin(180)', 0], ['tan45', 1], ['asin(0.5)', 30], ['arccos(0)', 90], ['ln(e)', 1], ['log1000', 3],
+    ['5!', 120], ['0!', 1], ['-3!', -6], ['√(4)^2', 4], ['2π', 6.28318530718], ['pi', 3.14159265359], ['2e', 5.43656365692], ['2sin(30)', 1],
+  ])('%s', (text, out) => expect(value(text as string)).toBe(out));
+  it('works in radians', () => {
+    const rad = (text: string) => evaluate(text, { ans: 0, degrees: false });
+    expect(rad('sin(π)')).toEqual({ ok: true, value: 0 });
+    expect(rad('cos(π)')).toEqual({ ok: true, value: -1 });
+  });
+  it('explains errors', () => {
+    expect(value('tan90')).toBe('Not defined');
+    expect(value('ln0')).toBe('Not defined');
+    expect(value('ln(-1)')).toBe('Not a real number');
+    expect(value('asin2')).toBe('Not a real number');
+    expect(value('2.5!')).toBe('Factorial needs a whole number');
+    expect(value('171!')).toBe('Number is too big');
+  });
+});
+
 describe('preview', () => {
-  const live = (text: string) => preview(text, { ans: 7 });
+  const live = (text: string) => preview(text, { ans: 7, degrees: true });
   it('ignores an unfinished ending', () => {
-    for (const text of ['2+', '2+(', '2+sq', '2×√', '2+an', '2 + 3ˣ√']) expect(live(text)?.ok).toBe(true);
+    for (const text of ['2+', '2+(', '2+sq', '2×√', '2+an', '2 + 3ˣ√', '2+sin(', '2+e+']) expect(live(text)?.ok).toBe(true);
     expect(live('(')).toBeNull();
     expect(live('1+ans')).toEqual({ ok: true, value: 8 });
   });
@@ -51,8 +71,8 @@ describe('format', () => {
   it('groups thousands and keeps tiny and huge numbers short', () => {
     expect(shown(-1234567.5)).toBe('−1,234,567.5');
     expect(shown(0.000001)).toBe('0.000001');
-    expect(plain(1.5e20)).toBe('1.5e20');
-    expect(shown(1e-12)).toBe('1e−12');
+    expect(plain(1.5e20)).toBe('1.5E20');
+    expect(shown(1e-12)).toBe('1E−12');
   });
 });
 
@@ -64,6 +84,6 @@ describe('round trip', () => {
 
 describe('parseSaved', () => {
   it('drops damaged values', () => {
-    expect(parseSaved({ ans: 'x', memory: Infinity, last: 5 })).toEqual({ ans: 0, memory: 0, last: '' });
+    expect(parseSaved({ ans: 'x', memory: Infinity, last: 5 })).toEqual({ ans: 0, memory: 0, last: '', degrees: true, scientific: false });
   });
 });

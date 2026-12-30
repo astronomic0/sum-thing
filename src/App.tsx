@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CalculateView } from './calc/CalculateView';
+import { HistorySheet } from './calc/HistorySheet';
 import { useCalc } from './calc/useCalc';
 import { ACCENTS, PACKS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
@@ -20,6 +21,7 @@ export function App() {
   const [mode, setMode] = useState<Mode>('Calculate');
   const [from, setFrom] = useState(1);
   const [help, setHelp] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const theme = resolveTheme(settings.theme, [], systemDark);
   const color = settings.accent >= 0 ? ACCENTS[settings.accent]!.color : theme.accent;
   setSound(settings.sound, settings.pack);
@@ -55,7 +57,13 @@ export function App() {
   const soundName = settings.sound ? settings.pack[0]!.toUpperCase() + settings.pack.slice(1) : 'Sound off';
   const themeName = BUILT_IN.find((t) => t.id === settings.theme)?.name ?? 'Auto';
 
+  const openHistory = () => {
+    goMode('Calculate');
+    setHistoryOpen(true);
+  };
+
   useShortcuts({
+    history: openHistory,
     screen1: () => goMode('Calculate'),
     screen2: () => goMode('Convert'),
     screen3: () => goMode('GPA'),
@@ -92,6 +100,16 @@ export function App() {
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
         <nav aria-label="Settings">
+          {mode === 'Calculate' && (
+            <>
+              <button className="text" title="Show or hide the scientific keys" onClick={() => { calc.toggleScientific(); sounds.tap(); }}>
+                {calc.scientific ? 'Basic' : 'Scientific'}
+              </button>
+              <button className="text" title="Earlier sums" onClick={() => { openHistory(); sounds.tap(); }}>
+                History
+              </button>
+            </>
+          )}
           <button className="text" title="Next theme" onClick={() => { nextTheme(); sounds.tap(); }}>
             Theme: {themeName}
           </button>
@@ -103,6 +121,7 @@ export function App() {
           </button>
         </nav>
       </footer>
+      {historyOpen && <HistorySheet calc={calc} onClose={() => setHistoryOpen(false)} />}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>
   );

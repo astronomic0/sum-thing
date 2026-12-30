@@ -15,7 +15,7 @@ export const EMPTY: Editor = { line: { text: '', caret: 0 }, past: [], future: [
 
 /** Typed words and keys become the symbols they stand for. */
 export function symbols(text: string): string {
-  return text.replaceAll('nthroot', 'ˣ√').replaceAll('sqrt', '√').replaceAll('*', '×').replaceAll('/', '÷').replaceAll('-', '−');
+  return text.replaceAll('nthroot', 'ˣ√').replaceAll('pi', 'π').replaceAll('sqrt', '√').replaceAll('*', '×').replaceAll('/', '÷').replaceAll('-', '−');
 }
 
 /**
@@ -25,7 +25,7 @@ export function symbols(text: string): string {
 export function typed(editor: Editor, text: string, caret: number, afterEquals: boolean): Editor {
   const head = symbols(text.slice(0, caret));
   let next: Line = { text: head + symbols(text.slice(caret)), caret: head.length };
-  if (!editor.line.text && (afterEquals ? /^[+−×÷^%]/ : /^[+×÷^%]/).test(next.text)) {
+  if (!editor.line.text && (afterEquals ? /^[+−×÷^%!]/ : /^[+×÷^%!]/).test(next.text)) {
     next = { text: `ans${next.text}`, caret: next.caret + 3 };
   }
   if (next.text === editor.line.text) return { ...editor, line: next };
@@ -41,8 +41,8 @@ export function insert(editor: Editor, piece: string, start: number, end: number
 export function erase(editor: Editor, start: number, end: number): Editor {
   const { text } = editor.line;
   let from = start;
-  // "ans" and the two-character root go in one press.
-  if (start === end) from = Math.max(0, start - (/(ans|ˣ√)$/.exec(text.slice(0, start))?.[0].length ?? 1));
+  // Words such as "ans" or "sin(" and the two-character root go in one press.
+  if (start === end) from = Math.max(0, start - (/(ans|ˣ√|(a?(sin|cos|tan)|log|ln)\(?)$/.exec(text.slice(0, start))?.[0].length ?? 1));
   return typed(editor, text.slice(0, from) + text.slice(end), from, false);
 }
 
