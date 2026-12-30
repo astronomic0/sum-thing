@@ -5,7 +5,7 @@ A minimal, tactile calculator app for Mac and the web.
 **Web:** <https://astronomic0.github.io/sum-thing/>
 **Mac:** [latest release](https://github.com/astronomic0/sum-thing/releases/latest)
 
-So far: a basic and scientific calculator with a live answer, keypad and searchable history, a unit and currency converter, themes, click sounds and an update button. See [`PLAN.md`](./PLAN.md) for what is coming and
+So far: a basic and scientific calculator with a live answer, keypad and searchable history, a unit and currency converter, a GPA calculator, themes, click sounds and an update button. See [`PLAN.md`](./PLAN.md) for what is coming and
 [`CHANGELOG.md`](./CHANGELOG.md) for what has changed.
 
 ## Install on Mac

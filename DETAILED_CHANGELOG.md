@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.5.0 — 2026-12-30
+
+- `src/gpa/model.ts` holds the maths. An average is points times credits over credits; cumulative is over every course, not an average of semester averages.
+- A percentage takes the highest letter whose lower bound it reaches. No rounding first, so 89.9 is a B.
+- Level boosts are skipped for any letter starting with D or F. Courses without a readable grade or positive credits are left out.
+- Removing a filled-in course, a semester or resetting the scale asks for a second click.
+
 ## 1.4.0 — 2026-12-30
 
 - Rates come from Frankfurter's v2 API (`src/convert/rates.ts`), always as every rate against the dollar, so the request does not reveal what is being converted. It is only made while Currency is on screen, at most every six hours, or when you press Refresh.

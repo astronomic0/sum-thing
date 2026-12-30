@@ -5,6 +5,7 @@ import { useCalc } from './calc/useCalc';
 import { ACCENTS, PACKS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { ConvertView } from './convert/ConvertView';
+import { GpaView } from './gpa/GpaView';
 import { useDark } from './lib/useDark';
 import { useSettings } from './lib/useSettings';
 import { BUILT_IN, isDark, resolveTheme, textOn } from './theme/themes';
@@ -91,12 +92,7 @@ export function App() {
         ) : mode === 'Convert' ? (
           <ConvertView />
         ) : (
-          <main>
-            <div>
-              <h1 className="hero">{mode}</h1>
-              <p className="sub">Coming soon.</p>
-            </div>
-          </main>
+          <GpaView />
         )}
       </div>
       <footer>

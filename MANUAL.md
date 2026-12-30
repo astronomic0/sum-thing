@@ -35,6 +35,12 @@ Or just start typing a request, such as `5 mi to km`, `72 f in c` or `2 GB = MiB
 
 Choose **Currency**, or type something like `20 usd to eur`. Rates are daily reference values, not live prices, so a bank or card will differ. Their date is shown under the boxes. Without a connection the last rates are used and marked with ⚠. **Refresh** asks for new ones.
 
+## GPA
+
+Add your courses: a name, a grade (a letter, or a percentage such as `93`), credits and level. The two big numbers are your cumulative weighted and unweighted GPA; the selected semester's are under its name. A course counts once it has a grade and credits; a red outline means an entry can't be read.
+
+**+ Semester** adds another. **Grade scale** changes the letters, their points, the percentage each starts at, and the extra points for Honors (+0.5) and AP or Dual Enrollment (+1), which are never added to a D or F.
+
 ## Look and sound
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.

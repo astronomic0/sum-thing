@@ -21,6 +21,12 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.5.0 — 2026-12-30
+
+### Added
+
+- **GPA.** Semesters of courses with a grade (letter or percentage), credits and level. Weighted and unweighted averages for each semester and overall, with a grade scale and level boosts you can edit.
+
 ## 1.4.0 — 2026-12-30
 
 ### Added
