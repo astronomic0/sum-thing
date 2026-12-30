@@ -4,6 +4,21 @@
 
 Click **?** at the bottom (or press **⌘/**, **Ctrl /** on Windows) for the shortcut list and what is new.
 
+## Calculate
+
+Type a sum and the answer updates as you go. **Enter** or **=** keeps it: the line clears and the answer stays on screen. Start the next line with an operator to carry on from it.
+
+- **Symbols:** `*` becomes ×, `/` becomes ÷. Type `sqrt` for √ and `nthroot` for ˣ√ (`3ˣ√8` is 2). `^` is a power.
+- **Percent:** `200 + 10%` is 220, `200 − 10%` is 180, `200 × 10%` is 20.
+- **Last answer:** `ans`.
+- **Memory:** **M+** and **M−** add or subtract what is on screen, **MR** puts the memory into your sum, **MC** empties it.
+- **Editing:** **⌘Z** undoes and **⌘⇧Z** redoes (**Ctrl** on Windows). **Esc** clears.
+- **Copy:** click the answer, or press **⌘C** with nothing selected.
+
+## Look and sound
+
+**Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.
+
 ## Screens
 
 Click **Calculate**, **Convert** or **GPA** at the top, or press **⌘1**, **⌘2**, **⌘3** in the Mac app and **⌥1**, **⌥2**, **⌥3** (Alt) on the web.

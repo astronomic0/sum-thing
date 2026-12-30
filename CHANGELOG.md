@@ -21,6 +21,14 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.1.0 — 2026-12-29
+
+### Added
+
+- **Calculator.** Type a whole sum and watch the answer change as you go, or use the keypad. It does + − × ÷, brackets, powers, roots and percent, with memory and last answer.
+- **Keys and sounds.** Keys press and spring back, with Mechanical, Arcade and Soft sounds, or none.
+- **Themes.** Eight looks, plus following your light or dark setting.
+
 ## 1.0.0 — 2026-12-29
 
 ### Added

@@ -6,8 +6,17 @@ import { notesFor } from '../lib/changelog';
 const mod = window.desktop || /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl ';
 const SHORTCUTS: [keys: string, does: string][] = [
   [window.desktop ? '⌘1 2 3' : /Mac/.test(navigator.platform) ? '⌥1 2 3' : 'Alt 1 2 3', 'Calculate, Convert, GPA'],
+  ['Enter', 'Work it out (also =)'],
+  ['sqrt', 'Type it for √'],
+  ['nthroot', 'Type it for ˣ√: 3 ˣ√ 8 is 2'],
+  ['^ %', 'Power, percent'],
+  ['ans', 'The last answer'],
+  [`${mod}Z`, 'Undo (add Shift to redo)'],
+  [`${mod}C`, 'Copy the result'],
+  [`${mod}⇧L`, 'Next theme'],
+  [`${mod}⇧E`, 'Next sound pack'],
   [`${mod}/`, 'This panel'],
-  ['Esc', 'Close a panel'],
+  ['Esc', 'Clear, or close a panel'],
 ];
 
 export function HelpSheet({ onClose }: { onClose: () => void }) {

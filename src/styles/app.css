@@ -56,3 +56,32 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
 .hero { font-size: min(14vw, 18vh); font-weight: 800; line-height: 1; text-align: center; }
 .sub { font-size: 14px; opacity: 0.6; text-align: center; padding: 12px 16px 0; }
 .tabs { margin: 0 auto; }
+
+/* Calculate */
+.calc { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 16px; }
+.display { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
+.status { display: flex; justify-content: center; gap: 12px; height: 18px; max-width: 100%; font-size: 13px; opacity: 0.6; white-space: nowrap; overflow: hidden; }
+.expression { width: min(720px, 100%); font: inherit; font-size: clamp(18px, 4vh, 30px); font-weight: 600; text-align: center; color: inherit; background: none; border: 0; outline: none; user-select: text; caret-color: var(--accent); }
+.expression::placeholder { color: inherit; opacity: 0.3; }
+/* Sized by how many characters there are, so long numbers still fit. */
+.result { max-width: 100%; font-size: min(calc(150vw / var(--length, 5)), 17vh); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.digit { position: relative; display: inline-block; margin: 0 -0.012em; height: 1em; overflow: hidden; vertical-align: top; line-height: 1; }
+.digit > span { display: block; }
+.digit-in { animation: roll-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.digit-out { position: absolute; inset: 0; animation: roll-out 0.45s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
+@keyframes roll-in { from { transform: translateY(-100%); } }
+@keyframes roll-out { to { transform: translateY(100%); } }
+.error { height: 18px; font-size: 14px; font-weight: 600; color: light-dark(#b3261e, #ff8a80); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.keypad { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: clamp(34px, 7.2vh, 62px); gap: clamp(5px, 1vh, 9px); width: min(460px, 100%); padding-bottom: 6px; }
+.key { border-radius: 14px; background: var(--control); font-size: clamp(16px, 2.6vh, 22px); font-weight: 700; box-shadow: 0 4px 0 color-mix(in srgb, var(--control) 55%, #000); transform: translateY(-2px); transition: transform 0.18s cubic-bezier(0.2, 1.8, 0.4, 1), box-shadow 0.18s; touch-action: manipulation; }
+.key:active { transform: translateY(2px); box-shadow: 0 0 0 color-mix(in srgb, var(--control) 55%, #000); transition-duration: 0.04s; }
+.key.tool { background: color-mix(in srgb, var(--control) 55%, var(--bg)); font-size: clamp(14px, 2.2vh, 18px); }
+.key.op { color: color-mix(in srgb, var(--accent) 60%, var(--ink)); }
+.key.equals { grid-column: span 2; background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, #000); }
+.key.equals:active { box-shadow: 0 0 0 color-mix(in srgb, var(--accent) 60%, #000); }
+@media (prefers-reduced-motion: reduce) {
+  .digit-in { animation: none; }
+  .digit-out { display: none; }
+  .key { transition: none; }
+}

@@ -2,6 +2,15 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.1.0 — 2026-12-29
+
+- `src/calc/math.ts` is a tokenizer and recursive-descent parser. Order, lowest first: + −; × ÷ and side-by-side values such as 2(3); a leading minus; ^ (right to left) and ˣ√; √; %. So −2^2 is −4 and 2^−1 is 0.5. Unclosed brackets are closed at the end. Nesting is capped at 100 and input at 500 characters.
+- Percent: a bare `b%` after + or − means that share of the left side (200 + 10% = 220). Anywhere else it is b ÷ 100, so 200 + (10%) is 200.1.
+- Results are rounded to 12 significant digits, and a sum that cancels to floating-point dust is zero.
+- While typing, an unfinished ending is left off the live result; errors other than "unfinished" show straight away.
+- Undo is the calculator's own list of lines (`src/calc/edit.ts`), because the browser's undo does not know about keypad presses.
+- Settings, sounds, themes and persistence are Noteorious's. Rolling digits are Weather or Not's. The sound button goes through the packs and then off until the Style panel arrives.
+
 ## 1.0.0 — 2026-12-29
 
 - Built from Noteorious: themes, update button and updater, release workflows, help sheet and window handling are the same code with Sum Thing's name, app ID (`io.github.astronomic0.sumthing`), update address and `ST_` build settings.

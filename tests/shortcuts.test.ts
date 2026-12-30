@@ -21,3 +21,11 @@ describe('shortcutName', () => {
     expect(shortcutName(press({ key: '/', metaKey: true }), true)).toBe('help');
   });
 });
+
+describe('editing shortcuts', () => {
+  it('undoes, redoes and leaves plain letters alone', () => {
+    expect(shortcutName(press({ key: 'z', metaKey: true }), true)).toBe('undo');
+    expect(shortcutName(press({ key: 'Z', metaKey: true, shiftKey: true }), true)).toBe('redo');
+    expect(shortcutName(press({ key: 'z' }), true)).toBeNull();
+  });
+});
