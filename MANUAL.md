@@ -59,6 +59,10 @@ Add your courses: a name, a grade (a letter, or a percentage such as `93`), cred
 
 **Back up to a file** saves your history, grades, conversions, themes and settings. **Restore from a file** adds the file's history and semesters to yours and replaces the rest. You can also export history or grades as CSV files.
 
+## Menu bar calculator (Mac app)
+
+Click the **Σ** in the menu bar, or press **⌃⌥C** in any app. Type and the answer appears; **Enter** keeps it in history, **⌘C** or **Copy** copies it, **Esc** closes. It shares history and memory with the main window. In **Style** you can change the key, turn it off, or hide the icon. It works while Sum Thing is running; closing the window keeps it running, quitting does not.
+
 ## Screens
 
 Click **Calculate**, **Convert** or **GPA** at the top, or press **⌘1**, **⌘2**, **⌘3** in the Mac app and **⌥1**, **⌥2**, **⌥3** (Alt) on the web.

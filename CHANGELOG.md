@@ -21,6 +21,12 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.8.0 — 2026-12-30
+
+### Added
+
+- **Menu bar calculator (Mac app).** A small calculator that opens from the menu bar, or from any app with ⌃⌥C. It shares your history and memory. Change the key or turn it off in Style.
+
 ## 1.7.0 — 2026-12-30
 
 ### Added

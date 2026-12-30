@@ -2,6 +2,12 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.8.0 — 2026-12-30
+
+- The small window (`apps/desktop/quick.ts`) is a panel that loads the same page with `#quick`, so typing goes to it without raising the main window. It hides when it loses focus.
+- The key is one of a fixed list, checked in both the page and the shell. If another app has it, Style says so.
+- Both windows use the same storage, so saved state now reloads when the other window changes it.
+
 ## 1.7.0 — 2026-12-30
 
 - The Style panel and backup are Noteorious's. A backup is `{ app: "sum-thing", format: 1, data }`, and each part goes through the same parser as saved data before anything is written.

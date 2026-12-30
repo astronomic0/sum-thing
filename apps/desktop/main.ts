@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, ipcMain, Menu, screen, session, shell } from 'electron';
+import { readQuickOptions } from '../../src/shared/quick';
 import { usableBounds } from './bounds';
+import { createQuick } from './quick';
 import * as updater from './updater';
 
 declare const __AUTO_INSTALL__: boolean;
@@ -36,6 +38,17 @@ function saveBounds() {
   }
 }
 
+/** A window never opens others or leaves the app's own page. */
+function secure(target: BrowserWindow) {
+  target.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  target.webContents.on('will-navigate', (event) => {
+    if (event.url !== target.webContents.getURL()) event.preventDefault();
+  });
+}
+
 function createWindow() {
   window = new BrowserWindow({
     width: 980,
@@ -68,15 +81,7 @@ function createWindow() {
     }
   });
   window.on('closed', () => (window = null));
-  // Web links open in the browser; the window itself never opens anything.
-  window.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//i.test(url)) void shell.openExternal(url);
-    return { action: 'deny' };
-  });
-  // The page may reload itself but never go elsewhere.
-  window.webContents.on('will-navigate', (event) => {
-    if (event.url !== window?.webContents.getURL()) event.preventDefault();
-  });
+  secure(window);
   void window.loadFile(path.join(__dirname, '../desktop/index.html'));
 }
 
@@ -127,6 +132,16 @@ if (!app.requestSingleInstanceLock()) {
     // The page may ask for nothing.
     session.defaultSession.setPermissionRequestHandler((_, __, allow) => allow(false));
     createWindow();
+    const quick = createQuick(showWindow, secure);
+    ipcMain.handle('quick:set', (_, raw: unknown) => {
+      const options = readQuickOptions(raw);
+      return options ? quick.apply(options) : false;
+    });
+    ipcMain.on('quick:hide', () => quick.hide());
+    ipcMain.on('quick:open-main', () => {
+      quick.hide();
+      showWindow();
+    });
     void updater.check();
     setInterval(() => void updater.check(), DAY);
   });

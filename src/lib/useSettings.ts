@@ -22,6 +22,11 @@ export function useSettings() {
       // Not being able to save is not worth breaking the app over.
     }
   }, [settings]);
+  useEffect(() => {
+    const changed = (e: StorageEvent) => e.key === KEY && e.newValue !== null && setSettings(parseSettings(e.newValue));
+    addEventListener('storage', changed);
+    return () => removeEventListener('storage', changed);
+  }, []);
   const update = useCallback((change: (s: Settings) => Partial<Settings>) => {
     setSettings((s) => ({ ...s, ...change(s) }));
   }, []);

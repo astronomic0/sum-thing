@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { CalculateView } from './calc/CalculateView';
 import { HistorySheet } from './calc/HistorySheet';
 import { useCalc } from './calc/useCalc';
-import { ACCENTS, PACKS } from './lib/settings';
+import { PACKS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { ConvertView } from './convert/ConvertView';
 import { GpaView } from './gpa/GpaView';
 import type { Gpa } from './gpa/model';
 import { StyleSheet } from './presets/StyleSheet';
-import { useDark } from './lib/useDark';
+import { useTheme } from './lib/useTheme';
 import { usePersisted } from './lib/usePersisted';
 import { useSettings } from './lib/useSettings';
-import { BUILT_IN, isDark, parseThemes, resolveTheme, textOn } from './theme/themes';
+import { BUILT_IN, parseThemes } from './theme/themes';
 import { HelpSheet } from './ui/HelpSheet';
 import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
@@ -24,25 +24,19 @@ export function App() {
   const calc = useCalc();
   const [themes, setThemes] = usePersisted('themes', parseThemes);
   const [styleOpen, setStyleOpen] = useState(false);
-  const systemDark = useDark();
   const [mode, setMode] = useState<Mode>('Calculate');
   const [from, setFrom] = useState(1);
   const [trial, setTrial] = useState<Gpa | null>(null);
   const [help, setHelp] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const theme = resolveTheme(settings.theme, themes, systemDark);
-  const color = settings.accent >= 0 ? ACCENTS[settings.accent]!.color : theme.accent;
+  const theme = useTheme(settings, themes);
   setSound(settings.sound, settings.pack);
 
+  // Tells the Mac app about the menu bar icon and key; it says if the key is taken.
+  const [hotkeyTaken, setHotkeyTaken] = useState(false);
   useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = isDark(theme.bg) ? 'dark' : 'light';
-    root.style.setProperty('--bg', theme.bg);
-    root.style.setProperty('--ink', theme.ink);
-    root.style.setProperty('--control', theme.control);
-    root.style.setProperty('--accent', color);
-    root.style.setProperty('--on-accent', textOn(color));
-  }, [theme, color]);
+    void window.desktop?.setQuick({ menuBar: settings.menuBar, hotkey: settings.hotkey }).then((ok) => setHotkeyTaken(!ok));
+  }, [settings.menuBar, settings.hotkey]);
 
   const goMode = (next: Mode) => {
     if (next === mode) return;
@@ -131,7 +125,7 @@ export function App() {
         </nav>
       </footer>
       {historyOpen && <HistorySheet calc={calc} onClose={() => setHistoryOpen(false)} />}
-      {styleOpen && <StyleSheet settings={settings} update={update} theme={theme} themes={themes} setThemes={setThemes} onClose={() => setStyleOpen(false)} />}
+      {styleOpen && <StyleSheet hotkeyTaken={hotkeyTaken} settings={settings} update={update} theme={theme} themes={themes} setThemes={setThemes} onClose={() => setStyleOpen(false)} />}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>
   );

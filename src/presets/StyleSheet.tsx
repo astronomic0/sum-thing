@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { HOTKEYS } from '../shared/quick';
 import { ACCENTS, PACKS, type Settings } from '../lib/settings';
 import { sounds } from '../lib/sound';
 import { BUILT_IN, COLOR_NAMES, contrast, type Theme } from '../theme/themes';
@@ -9,6 +10,7 @@ import { gradesCsv, historyCsv, importEntries, makeBackup, readBackup } from './
 const TITLE = { mechanical: 'Mechanical', arcade: 'Arcade', soft: 'Soft' };
 
 interface Props {
+  hotkeyTaken: boolean;
   settings: Settings;
   update: (change: (s: Settings) => Partial<Settings>) => void;
   theme: Theme;
@@ -25,7 +27,7 @@ function save(name: string, type: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-export function StyleSheet({ settings, update, theme, themes, setThemes, onClose }: Props) {
+export function StyleSheet({ hotkeyTaken, settings, update, theme, themes, setThemes, onClose }: Props) {
   const [message, setMessage] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const editing = themes.find((t) => t.id === settings.theme);
@@ -155,6 +157,20 @@ export function StyleSheet({ settings, update, theme, themes, setThemes, onClose
           )}
           {chip(settings.sound, 'Clicks', () => update((s) => ({ sound: !s.sound })))}
         </div>
+
+        {window.desktop && (
+          <>
+            <h3>Menu bar calculator</h3>
+            <div className="chips left">{chip(settings.menuBar, 'Icon in the menu bar', () => update((s) => ({ menuBar: !s.menuBar })))}</div>
+            <p className="sub left">Open it from any app with</p>
+            <div className="chips left">{HOTKEYS.map((h) => chip(settings.hotkey === h.keys, h.label, () => update(() => ({ hotkey: h.keys }))))}</div>
+            {hotkeyTaken && (
+              <p className="warn" role="alert">
+                Another app is using that key. Pick a different one.
+              </p>
+            )}
+          </>
+        )}
 
         <h3>Backup and export</h3>
         <p className="sub left">Everything lives only on this device. A backup file holds your history, grades, conversions, themes and settings.</p>

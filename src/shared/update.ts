@@ -13,4 +13,8 @@ export interface DesktopBridge {
   onUpdateState(listener: (state: UpdateState) => void): () => void;
   checkForUpdates(): Promise<void>;
   applyUpdate(): Promise<void>;
+  /** Sets up the menu bar calculator. False if the key is already taken. */
+  setQuick(options: import('./quick').QuickOptions): Promise<boolean>;
+  hideQuick(): void;
+  openMain(): void;
 }

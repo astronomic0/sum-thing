@@ -11,6 +11,19 @@ export function usePersisted<T>(name: string, parse: (raw: unknown) => T) {
     }
   });
   useEffect(() => {
+    // The menu bar calculator and the window share storage; take on what the other saved.
+    const changed = (e: StorageEvent) => {
+      if (e.key !== key || e.newValue === null) return;
+      try {
+        setValue(parse(JSON.parse(e.newValue)));
+      } catch {
+        // Unreadable: keep what we have.
+      }
+    };
+    addEventListener('storage', changed);
+    return () => removeEventListener('storage', changed);
+  }, [key]);
+  useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {

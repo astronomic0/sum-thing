@@ -9,6 +9,8 @@ export const ACCENTS = [
   { name: 'Chalk', color: '#a8a8b0' },
 ] as const;
 
+import { HOTKEYS, type Hotkey } from '../shared/quick';
+
 export const PACKS = ['mechanical', 'arcade', 'soft'] as const;
 export type Pack = (typeof PACKS)[number];
 
@@ -19,9 +21,13 @@ export interface Settings {
   accent: number;
   sound: boolean;
   pack: Pack;
+  /** Show the calculator icon in the Mac menu bar. */
+  menuBar: boolean;
+  /** The key that opens it from anywhere. */
+  hotkey: Hotkey;
 }
 
-export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical' };
+export const DEFAULTS: Settings = { theme: 'system', accent: -1, sound: true, pack: 'mechanical', menuBar: true, hotkey: 'Control+Alt+C' };
 
 /** Reads saved settings, falling back field by field if anything is missing or damaged. */
 export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS): Settings {
@@ -37,5 +43,7 @@ export function parseSettings(raw: string | null, defaults: Settings = DEFAULTS)
     accent: Number.isInteger(accent) && (accent as number) >= -1 && (accent as number) < ACCENTS.length ? (accent as number) : defaults.accent,
     sound: typeof saved.sound === 'boolean' ? saved.sound : defaults.sound,
     pack: PACKS.find((p) => p === saved.pack) ?? defaults.pack,
+    menuBar: typeof saved.menuBar === 'boolean' ? saved.menuBar : defaults.menuBar,
+    hotkey: HOTKEYS.find((h) => h.keys === saved.hotkey)?.keys ?? defaults.hotkey,
   };
 }

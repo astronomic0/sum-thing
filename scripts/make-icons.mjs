@@ -60,6 +60,11 @@ function png(size, paint = sample) {
   ]);
 }
 
+// Black on clear for the menu bar; macOS recolors it to fit.
+const glyph = (x, y) => (sigma((x - 512) * 0.55 + 512, (y - 512) * 0.55 + 512, 40) ? [0, 0, 0] : null);
+writeFileSync('public/trayTemplate.png', png(18, glyph));
+writeFileSync('public/trayTemplate@2x.png', png(36, glyph));
+
 for (const [name, size] of [['icon-1024', 1024], ['icon-512', 512], ['icon-192', 192], ['apple-touch-icon', 180]]) {
   writeFileSync(`public/${name}.png`, png(size));
 }
