@@ -18,6 +18,7 @@ const SHORTCUTS: [keys: string, does: string][] = [
   [`${mod}C`, 'Copy the result'],
   [`${mod}⇧L`, 'Next theme'],
   [`${mod}⇧E`, 'Next sound pack'],
+  ['5 mi to km', 'On Convert: type it, then Enter'],
   [`${mod}/`, 'This panel'],
   ['Esc', 'Clear, or close a panel'],
 ];

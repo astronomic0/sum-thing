@@ -23,6 +23,14 @@ Type a sum and the answer updates as you go. **Enter** or **=** keeps it: the li
 
 Press **⌘K** (**Ctrl K**) or click **History**. Type to search sums and answers. Click a sum to put it back on the line (**Enter** takes the first match), or **Copy** its answer. **Clear history** asks you to click twice.
 
+## Convert
+
+Pick a kind at the top, then the two units. Type in either box and the other updates; sums such as `3*12` work too. **Swap** exchanges the units.
+
+Or just start typing a request, such as `5 mi to km`, `72 f in c` or `2 GB = MiB`, and press **Enter**.
+
+**Favorite** keeps the current pair; your last six pairs are under **Recent**. **Copy result** copies the answer.
+
 ## Look and sound
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.

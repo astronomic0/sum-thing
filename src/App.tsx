@@ -4,6 +4,7 @@ import { HistorySheet } from './calc/HistorySheet';
 import { useCalc } from './calc/useCalc';
 import { ACCENTS, PACKS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
+import { ConvertView } from './convert/ConvertView';
 import { useDark } from './lib/useDark';
 import { useSettings } from './lib/useSettings';
 import { BUILT_IN, isDark, resolveTheme, textOn } from './theme/themes';
@@ -87,6 +88,8 @@ export function App() {
       <div key={mode} className="screen" style={{ '--from': from } as React.CSSProperties}>
         {mode === 'Calculate' ? (
           <CalculateView calc={calc} />
+        ) : mode === 'Convert' ? (
+          <ConvertView />
         ) : (
           <main>
             <div>

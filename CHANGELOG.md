@@ -21,6 +21,13 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.3.0 — 2026-12-30
+
+### Added
+
+- **Convert.** Length, weight, temperature, volume, area, speed, time and data. Edit either side and the other follows, swap them, or type “5 mi to km”.
+- **Favorites and recents.** Keep the conversions you use a click away.
+
 ## 1.2.0 — 2026-12-29
 
 ### Added

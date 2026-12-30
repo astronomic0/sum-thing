@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.3.0 — 2026-12-30
+
+- Each unit is a size in its category's base unit, plus an offset for temperatures (`src/convert/units.ts`). Results are rounded to 12 significant digits.
+- Volumes are US measures, with the imperial gallon listed separately. A month and a year are Gregorian averages. kB and MB count in thousands, KiB and MiB in 1024s.
+- Unit names match by exact case first, so `Mb` is megabits and `MB` megabytes; otherwise case is ignored and bytes win.
+- Amounts accept sums such as `3*12`, read by the calculator's own parser.
+
 ## 1.2.0 — 2026-12-29
 
 - A function or √ followed by a bracket takes only the bracket, so sin(30)^2 is 0.25. Without one it takes the next value, including its power.
