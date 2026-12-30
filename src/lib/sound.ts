@@ -80,4 +80,9 @@ export const sounds = {
   press: effect('press'),
   release: effect('release'),
   tap: effect('tap'),
+  /** A taste of a pack before it is chosen, even with clicks off. */
+  preview: (pack: Pack) => {
+    const ctx = audio();
+    if (ctx) packs[pack].press(ctx);
+  },
 };

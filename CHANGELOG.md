@@ -21,6 +21,13 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.7.0 — 2026-12-30
+
+### Added
+
+- **Style panel.** Pick a theme or make your own, choose an accent and a sound pack.
+- **Backup and export.** Save everything to one file and restore it, or export your history and grades as spreadsheets.
+
 ## 1.6.0 — 2026-12-30
 
 ### Added

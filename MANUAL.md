@@ -53,6 +53,12 @@ Add your courses: a name, a grade (a letter, or a percentage such as `93`), cred
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.
 
+## Style, backup and export
+
+**Style** (**⌘,** or **Ctrl ,**) has the themes, accents and sound packs. **+ Make my own from this** copies the current theme so you can change its colors.
+
+**Back up to a file** saves your history, grades, conversions, themes and settings. **Restore from a file** adds the file's history and semesters to yours and replaces the rest. You can also export history or grades as CSV files.
+
 ## Screens
 
 Click **Calculate**, **Convert** or **GPA** at the top, or press **⌘1**, **⌘2**, **⌘3** in the Mac app and **⌥1**, **⌥2**, **⌥3** (Alt) on the web.

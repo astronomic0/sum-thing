@@ -2,6 +2,14 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.7.0 — 2026-12-30
+
+- The Style panel and backup are Noteorious's. A backup is `{ app: "sum-thing", format: 1, data }`, and each part goes through the same parser as saved data before anything is written.
+- Restoring adds history and semesters to what is there (same id or same sum and time is replaced); settings, themes, memory, conversions and the grade scale are replaced. Cached exchange rates are not included.
+- CSV cells that a spreadsheet would treat as formulas are prefixed with an apostrophe.
+- Custom themes are now limited to 40 and stripped to their known fields when read.
+- On narrow windows the Theme and sound buttons move out of the footer; Style has both.
+
 ## 1.6.0 — 2026-12-30
 
 - What-if is a copy of your grades held only in memory (`GpaView`), so it cannot be saved by mistake and is gone when the app quits.

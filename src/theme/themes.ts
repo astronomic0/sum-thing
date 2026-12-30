@@ -38,12 +38,15 @@ export const BUILT_IN: Theme[] = [
 
 export const isColor = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 
-/** Custom themes can come from an imported file, so every value is checked. */
+/** Custom themes can come from an imported file, so every value is checked and nothing extra is kept. */
 export function parseThemes(raw: unknown): Theme[] {
-  return (Array.isArray(raw) ? raw : []).filter(
-    (t): t is Theme =>
-      typeof t?.id === 'string' && t.id.startsWith('custom-') && typeof t.name === 'string' && COLOR_NAMES.every(({ key }) => isColor(t[key])),
-  );
+  return (Array.isArray(raw) ? raw : [])
+    .filter(
+      (t): t is Theme =>
+        typeof t?.id === 'string' && /^custom-[a-z0-9-]{1,30}$/.test(t.id) && typeof t.name === 'string' && COLOR_NAMES.every(({ key }) => isColor(t[key])),
+    )
+    .slice(0, 40)
+    .map((t) => theme(t.id, t.name.slice(0, 24), t.bg, t.ink, t.accent, t.control));
 }
 
 export function resolveTheme(id: string, custom: Theme[], systemDark: boolean): Theme {

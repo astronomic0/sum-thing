@@ -7,9 +7,11 @@ import { setSound, sounds } from './lib/sound';
 import { ConvertView } from './convert/ConvertView';
 import { GpaView } from './gpa/GpaView';
 import type { Gpa } from './gpa/model';
+import { StyleSheet } from './presets/StyleSheet';
 import { useDark } from './lib/useDark';
+import { usePersisted } from './lib/usePersisted';
 import { useSettings } from './lib/useSettings';
-import { BUILT_IN, isDark, resolveTheme, textOn } from './theme/themes';
+import { BUILT_IN, isDark, parseThemes, resolveTheme, textOn } from './theme/themes';
 import { HelpSheet } from './ui/HelpSheet';
 import { useShortcuts } from './ui/useShortcuts';
 import { UpdateButton } from './UpdateButton';
@@ -20,13 +22,15 @@ type Mode = (typeof MODES)[number];
 export function App() {
   const [settings, update] = useSettings();
   const calc = useCalc();
+  const [themes, setThemes] = usePersisted('themes', parseThemes);
+  const [styleOpen, setStyleOpen] = useState(false);
   const systemDark = useDark();
   const [mode, setMode] = useState<Mode>('Calculate');
   const [from, setFrom] = useState(1);
   const [trial, setTrial] = useState<Gpa | null>(null);
   const [help, setHelp] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const theme = resolveTheme(settings.theme, [], systemDark);
+  const theme = resolveTheme(settings.theme, themes, systemDark);
   const color = settings.accent >= 0 ? ACCENTS[settings.accent]!.color : theme.accent;
   setSound(settings.sound, settings.pack);
 
@@ -48,7 +52,7 @@ export function App() {
   };
   const nextTheme = () =>
     update((s) => {
-      const ids = ['system', ...BUILT_IN.map((t) => t.id)];
+      const ids = ['system', ...BUILT_IN.map((t) => t.id), ...themes.map((t) => t.id)];
       return { theme: ids[(ids.indexOf(s.theme) + 1) % ids.length]!, accent: -1 };
     });
   // One button goes through the three packs and then off.
@@ -59,7 +63,7 @@ export function App() {
       return next ? { pack: next } : { sound: false };
     });
   const soundName = settings.sound ? settings.pack[0]!.toUpperCase() + settings.pack.slice(1) : 'Sound off';
-  const themeName = BUILT_IN.find((t) => t.id === settings.theme)?.name ?? 'Auto';
+  const themeName = [...BUILT_IN, ...themes].find((t) => t.id === settings.theme)?.name ?? 'Auto';
 
   const openHistory = () => {
     goMode('Calculate');
@@ -68,6 +72,7 @@ export function App() {
 
   useShortcuts({
     history: openHistory,
+    style: () => setStyleOpen(true),
     screen1: () => goMode('Calculate'),
     screen2: () => goMode('Convert'),
     screen3: () => goMode('GPA'),
@@ -111,10 +116,13 @@ export function App() {
               </button>
             </>
           )}
-          <button className="text" title="Next theme" onClick={() => { nextTheme(); sounds.tap(); }}>
+          <button className="text" title="Themes, accents, sounds, backup" onClick={() => { setStyleOpen(true); sounds.tap(); }}>
+            Style
+          </button>
+          <button className="text quick" title="Next theme" onClick={() => { nextTheme(); sounds.tap(); }}>
             Theme: {themeName}
           </button>
-          <button className="text" title="Change the click sounds" onClick={() => { nextSound(); sounds.tap(); }}>
+          <button className="text quick" title="Change the click sounds" onClick={() => { nextSound(); sounds.tap(); }}>
             {soundName}
           </button>
           <button className="text" aria-label="Help" title="Help" onClick={() => setHelp(true)}>
@@ -123,6 +131,7 @@ export function App() {
         </nav>
       </footer>
       {historyOpen && <HistorySheet calc={calc} onClose={() => setHistoryOpen(false)} />}
+      {styleOpen && <StyleSheet settings={settings} update={update} theme={theme} themes={themes} setThemes={setThemes} onClose={() => setStyleOpen(false)} />}
       {help && <HelpSheet onClose={() => setHelp(false)} />}
     </div>
   );

@@ -16,6 +16,7 @@ const SHORTCUTS: [keys: string, does: string][] = [
   [`${mod}K`, 'Search history'],
   [`${mod}Z`, 'Undo (add Shift to redo)'],
   [`${mod}C`, 'Copy the result'],
+  [`${mod},`, 'Style: themes, sounds, backup'],
   [`${mod}⇧L`, 'Next theme'],
   [`${mod}⇧E`, 'Next sound pack'],
   ['5 mi to km', 'On Convert: type it, then Enter'],
