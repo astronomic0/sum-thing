@@ -6,6 +6,7 @@ import { ACCENTS, PACKS } from './lib/settings';
 import { setSound, sounds } from './lib/sound';
 import { ConvertView } from './convert/ConvertView';
 import { GpaView } from './gpa/GpaView';
+import type { Gpa } from './gpa/model';
 import { useDark } from './lib/useDark';
 import { useSettings } from './lib/useSettings';
 import { BUILT_IN, isDark, resolveTheme, textOn } from './theme/themes';
@@ -22,6 +23,7 @@ export function App() {
   const systemDark = useDark();
   const [mode, setMode] = useState<Mode>('Calculate');
   const [from, setFrom] = useState(1);
+  const [trial, setTrial] = useState<Gpa | null>(null);
   const [help, setHelp] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const theme = resolveTheme(settings.theme, [], systemDark);
@@ -92,7 +94,7 @@ export function App() {
         ) : mode === 'Convert' ? (
           <ConvertView />
         ) : (
-          <GpaView />
+          <GpaView trial={trial} setTrial={setTrial} />
         )}
       </div>
       <footer>

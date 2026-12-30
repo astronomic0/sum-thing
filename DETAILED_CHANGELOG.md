@@ -2,6 +2,12 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.6.0 — 2026-12-30
+
+- What-if is a copy of your grades held only in memory (`GpaView`), so it cannot be saved by mistake and is gone when the app quits.
+- Target: needed = (target × all credits − points earned) ÷ remaining credits. Above the best a course can be worth, it says so and shows the best finish. Weighted allows for the largest level boost, so it assumes you can take those courses.
+- Final exam: needed = (goal − current × (1 − weight)) ÷ weight. Needed scores round up, never down.
+
 ## 1.5.0 — 2026-12-30
 
 - `src/gpa/model.ts` holds the maths. An average is points times credits over credits; cumulative is over every course, not an average of semester averages.

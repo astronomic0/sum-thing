@@ -5,12 +5,24 @@ import { Digits } from '../ui/Digits';
 import { Confirm } from './Confirm';
 import {
   addCourse, addSemester, average, creditsOf, cumulative, current, editCourse, gradeFor, LEVELS, parseGpa, points, removeCourse, removeSemester, renameSemester,
+  type Gpa,
   type Level,
 } from './model';
+import { FinalView, TargetView } from './PlanViews';
 import { ScaleSheet } from './ScaleSheet';
 
-export function GpaView() {
-  const [gpa, setGpa] = usePersisted('gpa', parseGpa);
+const VIEWS = ['Grades', 'Target', 'Final exam'] as const;
+
+/** The trial copy lives above this screen, so switching tabs doesn't lose it. */
+export function GpaView({ trial, setTrial }: { trial: Gpa | null; setTrial: React.Dispatch<React.SetStateAction<Gpa | null>> }) {
+  const [saved, setSaved] = usePersisted('gpa', parseGpa);
+  const [view, setView] = useState<(typeof VIEWS)[number]>('Grades');
+  // In what-if mode every change goes to the copy, which is never written to storage.
+  const gpa = trial ?? saved;
+  const setGpa = (next: Gpa | ((g: Gpa) => Gpa)) => {
+    if (!trial) return setSaved(next);
+    setTrial((t) => t && (typeof next === 'function' ? next(t) : next));
+  };
   const [scaleOpen, setScaleOpen] = useState(false);
   const semester = current(gpa);
   const all = cumulative(gpa);
@@ -20,22 +32,47 @@ export function GpaView() {
     sounds.tap();
   };
 
-  const hero = (label: string, value: number | null) => (
+  const real = cumulative(saved);
+  const hero = (label: string, value: number | null, was: number | null) => (
     <figure>
       <output className="score" aria-label={`Cumulative ${label.toLowerCase()} GPA ${points(value)}`}>
         <span aria-hidden="true">
           <Digits text={points(value)} />
         </span>
       </output>
-      <figcaption>{label}</figcaption>
+      <figcaption>
+        {label}
+        {trial && points(value) !== points(was) && ` (really ${points(was)})`}
+      </figcaption>
     </figure>
   );
 
   return (
     <div className="gpa">
+      <div className="chips" role="group" aria-label="GPA tool">
+        {VIEWS.map((name) => (
+          <button key={name} className={view === name ? 'chip active' : 'chip'} aria-pressed={view === name} onClick={() => { setView(name); sounds.tap(); }}>
+            {name}
+          </button>
+        ))}
+        <button className={trial ? 'chip active' : 'chip'} aria-pressed={trial !== null} title="Try grades without changing your saved ones" onClick={() => { setTrial(trial ? null : saved); sounds.tap(); }}>
+          What if…
+        </button>
+      </div>
+      {trial && (
+        <p className="trial" role="status">
+          What-if: nothing here is saved. Press “What if…” again to discard it.
+        </p>
+      )}
+      {view === 'Target' ? (
+        <TargetView gpa={gpa} />
+      ) : view === 'Final exam' ? (
+        <FinalView gpa={gpa} />
+      ) : (
+        <>
       <div className="scores">
-        {hero('Weighted', all.weighted)}
-        {hero('Unweighted', all.unweighted)}
+        {hero('Weighted', all.weighted, real.weighted)}
+        {hero('Unweighted', all.unweighted, real.unweighted)}
       </div>
       <p className="sub">
         {all.credits ? `Cumulative, ${all.credits} ${all.credits === 1 ? 'credit' : 'credits'}` : 'Add a grade to see your GPA.'}
@@ -98,14 +135,18 @@ export function GpaView() {
         <button className="chip" onClick={() => tap(addCourse)}>
           + Course
         </button>
-        <button className="chip" onClick={() => { setScaleOpen(true); sounds.tap(); }}>
-          Grade scale
-        </button>
+        {!trial && (
+          <button className="chip" onClick={() => { setScaleOpen(true); sounds.tap(); }}>
+            Grade scale
+          </button>
+        )}
         <Confirm key={semester.id} className="chip" label="Delete this semester" sure="Click again to delete" onConfirm={() => tap(removeSemester)}>
           Delete semester
         </Confirm>
       </div>
-      {scaleOpen && <ScaleSheet gpa={gpa} setGpa={setGpa} onClose={() => setScaleOpen(false)} />}
+        </>
+      )}
+      {scaleOpen && !trial && <ScaleSheet gpa={gpa} setGpa={setGpa} onClose={() => setScaleOpen(false)} />}
     </div>
   );
 }

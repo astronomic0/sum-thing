@@ -41,6 +41,14 @@ Add your courses: a name, a grade (a letter, or a percentage such as `93`), cred
 
 **+ Semester** adds another. **Grade scale** changes the letters, their points, the percentage each starts at, and the extra points for Honors (+0.5) and AP or Dual Enrollment (+1), which are never added to a D or F.
 
+### What if, target and final exam
+
+**What if…** makes a throwaway copy of your grades. Change anything and the numbers show what would happen, next to your real ones. Press it again to discard the copy.
+
+**Target** asks for the GPA you want and the credits you have left, weighted or unweighted, and shows the average you would need.
+
+**Final exam** asks for your grade now, how much the final counts and the grade you want, and shows the score you need.
+
 ## Look and sound
 
 **Theme** at the bottom (**⌘⇧L**) goes through the eight themes and Auto. The sound button next to it (**⌘⇧E**) goes through Mechanical, Arcade, Soft and off.

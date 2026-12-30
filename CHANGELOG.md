@@ -21,6 +21,14 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.6.0 — 2026-12-30
+
+### Added
+
+- **What if.** Try different grades and courses and see your GPA change, without touching what you saved.
+- **Target.** The average you need in your remaining credits to reach a GPA, or a clear note that it can't be done.
+- **Final exam.** The score you need on the final to finish a course with the grade you want.
+
 ## 1.5.0 — 2026-12-30
 
 ### Added
