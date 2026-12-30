@@ -2,6 +2,13 @@
 
 Reasoning and implementation notes behind each entry in `CHANGELOG.md`.
 
+## 1.9.0 — 2026-12-30
+
+- All four panels use one `Sheet` component built on a modal `<dialog>`, which traps focus, makes the page behind inert and returns focus on close.
+- Footer buttons cancel `mousedown`, so a click doesn't take focus from the expression.
+- Results drawn as rolling digits are hidden from screen readers, and a label on the live region around them was never announced. The text is now inside the region.
+- Faded text went from 0.5–0.6 opacity to 0.72. A test holds every built-in theme to 4.5:1 at that level. Custom themes are not covered.
+
 ## 1.8.0 — 2026-12-30
 
 - The small window (`apps/desktop/quick.ts`) is a panel that loads the same page with `#quick`, so typing goes to it without raising the main window. It hides when it loses focus.

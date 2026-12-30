@@ -5,6 +5,12 @@ import { shown, plain } from './format';
 import { Keypad, type Key } from './Keypad';
 import type { Calc } from './useCalc';
 
+/** Typed characters and the on-screen key each one presses. */
+const TYPED: Record<string, string> = {
+  '+': 'Plus', '-': 'Minus', '*': 'Multiply', '/': 'Divide', '^': 'Power', '%': 'Percent', '.': 'Decimal point',
+  '(': 'Open bracket', ')': 'Close bracket', Enter: 'Equals', '=': 'Equals', Backspace: 'Delete', Escape: 'Clear',
+};
+
 export function CalculateView({ calc }: { calc: Calc }) {
   const input = useRef<HTMLInputElement>(null);
   const latest = useRef(calc);
@@ -47,11 +53,25 @@ export function CalculateView({ calc }: { calc: Calc }) {
       e.preventDefault();
       latest.current[e.inputType === 'historyUndo' ? 'undo' : 'redo']();
     };
+    // Typing presses the matching key on screen.
+    const lift = () => document.querySelectorAll('.key.down').forEach((key) => key.classList.remove('down'));
+    const press = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('.scrim')) return;
+      if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'BUTTON') return;
+      const label = /^[0-9]$/.test(e.key) ? e.key : TYPED[e.key];
+      if (label) document.querySelector(`.key[aria-label="${label}"]`)?.classList.add('down');
+    };
+    addEventListener('keydown', press);
+    addEventListener('keyup', lift);
+    addEventListener('blur', lift);
     addEventListener('keydown', down);
     document.addEventListener('copy', copy);
     box.addEventListener('beforeinput', history);
     return () => {
       removeEventListener('keydown', down);
+      removeEventListener('keydown', press);
+      removeEventListener('keyup', lift);
+      removeEventListener('blur', lift);
       document.removeEventListener('copy', copy);
       box.removeEventListener('beforeinput', history);
     };

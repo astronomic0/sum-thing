@@ -1,21 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Confirm } from '../gpa/Confirm';
 import { copyText } from '../lib/copy';
 import { sounds } from '../lib/sound';
 import { plain, shown } from './format';
 import { searchHistory, type Entry } from './history';
 import type { Calc } from './useCalc';
+import { Sheet } from '../ui/Sheet';
 
 export function HistorySheet({ calc, onClose }: { calc: Calc; onClose: () => void }) {
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState<Entry | null>(null);
-  const [sure, setSure] = useState(false);
   const found = searchHistory(calc.history, query);
-
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', down);
-    return () => removeEventListener('keydown', down);
-  }, [onClose]);
 
   const reuse = (entry: Entry) => {
     calc.reuse(entry);
@@ -24,8 +19,7 @@ export function HistorySheet({ calc, onClose }: { calc: Calc; onClose: () => voi
   };
 
   return (
-    <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-label="History">
+    <Sheet name="History" onClose={onClose}>
         <div className="sheet-head">
           <h2>History</h2>
           <button className="pill" onClick={onClose}>
@@ -35,7 +29,7 @@ export function HistorySheet({ calc, onClose }: { calc: Calc; onClose: () => voi
         <input
           className="name"
           type="search"
-          autoFocus
+          data-autofocus
           placeholder="Search"
           aria-label="Search history"
           value={query}
@@ -71,17 +65,10 @@ export function HistorySheet({ calc, onClose }: { calc: Calc; onClose: () => voi
           ))}
         </ul>
         {calc.history.length > 0 && (
-          <button
-            className="text"
-            onClick={() => {
-              if (sure) calc.clearHistory();
-              setSure(!sure);
-            }}
-          >
-            {sure ? 'Click again to clear' : 'Clear history'}
-          </button>
+          <Confirm className="text" label="Clear history" sure="Click again to clear" onConfirm={calc.clearHistory}>
+            Clear history
+          </Confirm>
         )}
-      </div>
-    </div>
+    </Sheet>
   );
 }

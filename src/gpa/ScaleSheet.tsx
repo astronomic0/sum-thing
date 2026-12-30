@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Confirm } from './Confirm';
 import { DEFAULT_BOOSTS, DEFAULT_SCALE, LEVELS, type Gpa, type Grade } from './model';
+import { Sheet } from '../ui/Sheet';
 
 /** A number box that can be emptied while typing; only a number in range is saved. */
 function Amount({ label, value, max, save }: { label: string; value: number; max: number; save: (n: number) => void }) {
@@ -23,20 +24,13 @@ function Amount({ label, value, max, save }: { label: string; value: number; max
 }
 
 export function ScaleSheet({ gpa, setGpa, onClose }: { gpa: Gpa; setGpa: (next: (g: Gpa) => Gpa) => void; onClose: () => void }) {
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', down);
-    return () => removeEventListener('keydown', down);
-  }, [onClose]);
-
   const edit = (at: number, change: Partial<Grade>) => setGpa((g) => ({ ...g, scale: g.scale.map((row, i) => (i === at ? { ...row, ...change } : row)) }));
 
   return (
-    <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-label="Grade scale">
+    <Sheet name="Grade scale" onClose={onClose}>
         <div className="sheet-head">
           <h2>Grade scale</h2>
-          <button className="pill" autoFocus onClick={onClose}>
+          <button className="pill" data-autofocus onClick={onClose}>
             Done
           </button>
         </div>
@@ -69,7 +63,6 @@ export function ScaleSheet({ gpa, setGpa, onClose }: { gpa: Gpa; setGpa: (next: 
         <Confirm className="text" label="Reset to the standard scale" sure="Click again to reset" onConfirm={() => setGpa((g) => ({ ...g, scale: DEFAULT_SCALE, boosts: DEFAULT_BOOSTS }))}>
           Reset
         </Confirm>
-      </div>
-    </div>
+    </Sheet>
   );
 }

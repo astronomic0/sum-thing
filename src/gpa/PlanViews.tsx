@@ -7,7 +7,8 @@ const useTools = () => usePersisted('tools', parseTools);
 
 const Answer = ({ value, label }: { value: string; label: string }) => (
   <div className="answer">
-    <output className="score" aria-label={`${label}: ${value}`}>
+    <output className="score">
+      <span className="sr">{value}</span>
       <span aria-hidden="true">
         <Digits text={value} />
       </span>

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import changelog from '../../CHANGELOG.md?raw';
 import { notesFor } from '../lib/changelog';
+import { Sheet } from './Sheet';
 
 // ⌘ in the Mac app; on the web, browsers keep ⌘/Ctrl + number for their own tabs.
 const mod = window.desktop || /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl ';
@@ -25,18 +25,11 @@ const SHORTCUTS: [keys: string, does: string][] = [
 ];
 
 export function HelpSheet({ onClose }: { onClose: () => void }) {
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', down);
-    return () => removeEventListener('keydown', down);
-  }, [onClose]);
-
   return (
-    <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-label="Help">
+    <Sheet name="Help" onClose={onClose}>
         <div className="sheet-head">
           <h2>Shortcuts</h2>
-          <button className="pill" autoFocus onClick={onClose}>
+          <button className="pill" data-autofocus onClick={onClose}>
             Done
           </button>
         </div>
@@ -64,7 +57,6 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
             </ul>
           </section>
         ))}
-      </div>
-    </div>
+    </Sheet>
   );
 }

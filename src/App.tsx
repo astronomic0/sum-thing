@@ -87,7 +87,8 @@ export function App() {
           ))}
         </nav>
       </header>
-      <div key={mode} className="screen" style={{ '--from': from } as React.CSSProperties}>
+      <h1 className="sr">Sum Thing: {mode}</h1>
+      <div key={mode} className="screen" role="main" style={{ '--from': from } as React.CSSProperties}>
         {mode === 'Calculate' ? (
           <CalculateView calc={calc} />
         ) : mode === 'Convert' ? (
@@ -99,7 +100,8 @@ export function App() {
       <footer>
         <span className="version">v{__APP_VERSION__}</span>
         <UpdateButton />
-        <nav aria-label="Settings">
+        {/* Clicking leaves focus where it was, so Enter still means "=". */}
+        <nav aria-label="Settings" onMouseDown={(e) => e.preventDefault()}>
           {mode === 'Calculate' && (
             <>
               <button className="text" title="Show or hide the scientific keys" onClick={() => { calc.toggleScientific(); sounds.tap(); }}>

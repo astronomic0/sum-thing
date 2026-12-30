@@ -35,7 +35,10 @@ export function GpaView({ trial, setTrial }: { trial: Gpa | null; setTrial: Reac
   const real = cumulative(saved);
   const hero = (label: string, value: number | null, was: number | null) => (
     <figure>
-      <output className="score" aria-label={`Cumulative ${label.toLowerCase()} GPA ${points(value)}`}>
+      <output className="score">
+        <span className="sr">
+          Cumulative {label.toLowerCase()} GPA {points(value)}
+        </span>
         <span aria-hidden="true">
           <Digits text={points(value)} />
         </span>

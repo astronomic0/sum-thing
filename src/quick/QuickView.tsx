@@ -67,7 +67,8 @@ export function QuickView() {
           }
         }}
       />
-      <output className="result" style={{ '--length': Math.max(result.length, 6) } as React.CSSProperties} aria-label={result}>
+      <output className="result" style={{ '--length': Math.max(result.length, 6) } as React.CSSProperties}>
+        <span className="sr">{result}</span>
         <span aria-hidden="true">
           <Digits text={result} />
         </span>

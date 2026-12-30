@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { HOTKEYS } from '../shared/quick';
 import { ACCENTS, PACKS, type Settings } from '../lib/settings';
 import { sounds } from '../lib/sound';
@@ -6,6 +6,7 @@ import { BUILT_IN, COLOR_NAMES, contrast, type Theme } from '../theme/themes';
 import { parseHistory } from '../calc/history';
 import { parseGpa } from '../gpa/model';
 import { gradesCsv, historyCsv, importEntries, makeBackup, readBackup } from './backup';
+import { Sheet } from '../ui/Sheet';
 
 const TITLE = { mechanical: 'Mechanical', arcade: 'Arcade', soft: 'Soft' };
 
@@ -31,12 +32,6 @@ export function StyleSheet({ hotkeyTaken, settings, update, theme, themes, setTh
   const [message, setMessage] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const editing = themes.find((t) => t.id === settings.theme);
-
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    addEventListener('keydown', down);
-    return () => removeEventListener('keydown', down);
-  }, [onClose]);
 
   const chip = (active: boolean, label: string, action: () => void, key = label) => (
     <button
@@ -91,11 +86,10 @@ export function StyleSheet({ hotkeyTaken, settings, update, theme, themes, setTh
   };
 
   return (
-    <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-label="Style">
+    <Sheet name="Style" onClose={onClose}>
         <div className="sheet-head">
           <h2>Style</h2>
-          <button className="pill" autoFocus onClick={onClose}>
+          <button className="pill" data-autofocus onClick={onClose}>
             Done
           </button>
         </div>
@@ -196,7 +190,6 @@ export function StyleSheet({ hotkeyTaken, settings, update, theme, themes, setTh
             {message}
           </p>
         )}
-      </div>
-    </div>
+    </Sheet>
   );
 }

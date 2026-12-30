@@ -21,6 +21,23 @@ Newest release goes at the top, in this shape:
 Leave out any section that has nothing in it.
 -->
 
+## 1.9.0 — 2026-12-30
+
+### Added
+
+- **Typing presses the keys.** The matching key on screen goes down as you type.
+
+### Changed
+
+- **Easier to read and tap.** Faint labels are stronger, buttons are bigger on touch screens, and panels fade in.
+- **Better with a screen reader.** Converted amounts and GPA results are now read out, and each screen has a heading.
+- **Reduce motion** now stops all animation.
+
+### Fixed
+
+- **Panels keep the keyboard.** Tab stays inside an open panel.
+- **Enter after using a bottom button** works out your sum again instead of pressing that button.
+
 ## 1.8.0 — 2026-12-30
 
 ### Added

@@ -15,6 +15,8 @@ Type a sum and the answer updates as you go. **Enter** or **=** keeps it: the li
 - **Editing:** **⌘Z** undoes and **⌘⇧Z** redoes (**Ctrl** on Windows). **Esc** clears.
 - **Copy:** click the answer, or press **⌘C** with nothing selected.
 
+Typing presses the matching key on screen.
+
 ## Scientific
 
 **Scientific** at the bottom shows more keys. You can also just type `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `ln`, `log`, `pi`, `e` and `!`. **DEG/RAD** switches between degrees and radians.
@@ -66,6 +68,10 @@ Click the **Σ** in the menu bar, or press **⌃⌥C** in any app. Type and the 
 ## Screens
 
 Click **Calculate**, **Convert** or **GPA** at the top, or press **⌘1**, **⌘2**, **⌘3** in the Mac app and **⌥1**, **⌥2**, **⌥3** (Alt) on the web.
+
+## Accessibility
+
+Every control is labelled for screen readers, and results are read out as they change. Tab moves between controls and stays inside an open panel; Esc closes it. With **Reduce motion** on in your system settings, nothing animates.
 
 ## Updates
 

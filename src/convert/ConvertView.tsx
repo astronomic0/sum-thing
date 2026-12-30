@@ -150,6 +150,7 @@ export function ConvertView() {
           ⇅ Swap
         </button>
         {field('to')}
+        <output className="sr">{result === null ? '' : `${state.amount} ${pair[state.side]} is ${shown(result)} ${pair[otherSide]}`}</output>
       </div>
       {money && (
         <p className={old || !date ? 'rates old' : 'rates'} role="status">

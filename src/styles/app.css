@@ -22,10 +22,10 @@ header { height: 48px; flex: none; display: flex; justify-content: center; align
 @keyframes arrive { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 34px)); } }
 main { flex: 1; min-height: 0; display: grid; place-items: center; }
 
-.sub { font-size: 14px; opacity: 0.6; text-align: center; padding: 0 16px; }
+.sub { font-size: 14px; opacity: 0.72; text-align: center; padding: 0 16px; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 64px; padding: 14px 20px; font-size: 13px; }
-.version, footer > span { opacity: 0.55; }
+.version, footer > span { opacity: 0.72; }
 nav { display: flex; gap: 4px; margin-left: auto; }
 .text { padding: 6px 10px; border-radius: 999px; opacity: 0.65; transition: opacity 0.15s, transform 0.12s; }
 .text:hover { opacity: 1; transform: translateY(-1px); }
@@ -39,7 +39,7 @@ nav { display: flex; gap: 4px; margin-left: auto; }
 .sheet > * { flex: none; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; }
 .sheet h2 { font-size: 22px; font-weight: 800; }
-.sheet h3 { margin-top: 8px; font-size: 13px; opacity: 0.6; }
+.sheet h3 { margin-top: 8px; font-size: 13px; opacity: 0.72; }
 .shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 16px; font-size: 13px; }
 .shortcuts div { display: flex; gap: 10px; align-items: center; }
 .shortcuts dt { flex: none; width: 56px; }
@@ -49,17 +49,14 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
 @media (max-height: 580px) {
   footer { min-height: 48px; padding: 8px 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .screen, .sheet { animation: none; }
-}
 
-.sub { font-size: 14px; opacity: 0.6; text-align: center; padding: 12px 16px 0; }
+.sub { font-size: 14px; opacity: 0.72; text-align: center; padding: 12px 16px 0; }
 .tabs { margin: 0 auto; }
 
 /* Calculate */
 .calc { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 16px; }
 .display { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
-.status { display: flex; justify-content: center; gap: 12px; height: 18px; max-width: 100%; font-size: 13px; opacity: 0.6; white-space: nowrap; overflow: hidden; }
+.status { display: flex; justify-content: center; gap: 12px; height: 18px; max-width: 100%; font-size: 13px; opacity: 0.72; white-space: nowrap; overflow: hidden; }
 .expression { width: min(720px, 100%); font: inherit; font-size: clamp(18px, 4vh, 30px); font-weight: 600; text-align: center; color: inherit; background: none; border: 0; outline: none; user-select: text; caret-color: var(--accent); }
 .expression::placeholder { color: inherit; opacity: 0.3; }
 /* Sized by how many characters there are, so long numbers still fit. */
@@ -79,11 +76,6 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
 .key.op { color: color-mix(in srgb, var(--accent) 60%, var(--ink)); }
 .key.equals { grid-column: span 2; background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, #000); }
 .key.equals:active { box-shadow: 0 0 0 color-mix(in srgb, var(--accent) 60%, #000); }
-@media (prefers-reduced-motion: reduce) {
-  .digit-in { animation: none; }
-  .digit-out { display: none; }
-  .key { transition: none; }
-}
 
 /* Scientific keys sit beside the keypad when there is room, above it when not. */
 .pads { flex: none; display: flex; flex-direction: column; align-items: center; gap: clamp(5px, 1vh, 9px); width: 100%; }
@@ -100,7 +92,7 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
 .history li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
 .entry { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 6px; border-radius: 12px; text-align: left; overflow-wrap: anywhere; }
 .entry:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.entry span { font-size: 13px; opacity: 0.6; }
+.entry span { font-size: 13px; opacity: 0.72; }
 .entry strong { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .text { white-space: nowrap; }
 .name { font: inherit; color: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); border: 0; border-radius: 999px; padding: 10px 18px; user-select: text; outline: none; }
@@ -111,7 +103,7 @@ kbd { font: inherit; font-weight: 700; padding: 2px 8px; border-radius: 7px; bac
 .convert { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 0 16px 8px; }
 .convert > * { flex: none; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: 720px; }
-.chips-name { font-size: 12px; opacity: 0.55; }
+.chips-name { font-size: 12px; opacity: 0.72; }
 .chip { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-size: 13px; transition: transform 0.12s; }
 .chip:hover { transform: translateY(-1px); }
 .chip:active { transform: scale(0.94); }
@@ -131,7 +123,7 @@ select.name { padding: 6px 14px; font-size: 14px; cursor: pointer; }
 .gpa { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 0 16px 8px; }
 .gpa > * { flex: none; }
 .scores { display: flex; justify-content: center; gap: clamp(20px, 8vw, 80px); text-align: center; }
-.scores figcaption { font-size: 13px; opacity: 0.6; }
+.scores figcaption { font-size: 13px; opacity: 0.72; }
 .score { display: block; font-size: min(17vw, 16vh); font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .gpa .sub { padding: 0 16px; }
 .term { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; font-size: 14px; }
@@ -152,7 +144,7 @@ select.name { padding: 6px 14px; font-size: 14px; cursor: pointer; }
   .courses .course-name { grid-column: 1 / -1; }
 }
 .scale { display: grid; grid-template-columns: 1fr 1fr 1fr 44px; gap: 6px; align-items: center; }
-.scale.head { font-size: 12px; opacity: 0.6; }
+.scale.head { font-size: 12px; opacity: 0.72; }
 .boost { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
 .boost .field { width: 90px; }
 .trial { font-size: 13px; font-weight: 600; text-align: center; padding: 6px 14px; border-radius: 12px; border: 2px dashed var(--accent); }
@@ -184,4 +176,21 @@ select.name { padding: 6px 14px; font-size: 14px; cursor: pointer; }
 .quick-calc .expression { font-size: 20px; width: 100%; }
 .quick-calc .result { font-size: min(calc(150vw / var(--length, 6)), 72px); }
 .quick-foot { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
-.quick-foot span { opacity: 0.5; }
+.quick-foot span { opacity: 0.72; }
+
+/* A dialog's own box is reset, leaving the scrim to lay it out. */
+dialog.scrim { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; color: var(--ink); animation: fade 0.2s; }
+dialog.scrim::backdrop { background: none; }
+@keyframes fade { from { opacity: 0; } }
+
+.key.down { transform: translateY(2px); box-shadow: 0 0 0 color-mix(in srgb, var(--control) 55%, #000); transition-duration: 0.04s; }
+.key.equals.down { box-shadow: 0 0 0 color-mix(in srgb, var(--accent) 60%, #000); }
+
+@media (pointer: coarse) {
+  .text, .chip { min-height: 40px; min-width: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*) { animation: none !important; transition: none !important; }
+  .digit-out { display: none; }
+}
